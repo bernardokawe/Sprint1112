@@ -1,6 +1,14 @@
+/* ===================================================================
+   IMPORTAÇÃO DE FONTES
+   =================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
+/* ===================================================================
+   VARIÁVEIS CSS - TEMA CLARO
+   Define todas as cores e medidas do design system
+   =================================================================== */
 :root{
+    /* Cores principais */
     --color-primary: #6C9BCF;
     --color-danger: #FF0060;
     --color-success: #1B9C85;
@@ -12,16 +20,23 @@
     --color-dark-variant: #677483;
     --color-background: #f6f6f9;
 
+    /* Bordas arredondadas */
     --card-border-radius: 2rem;
     --border-radius-1: 0.4rem;
     --border-radius-2: 1.2rem;
 
+    /* Espaçamentos */
     --card-padding: 1.8rem;
     --padding-1: 1.2rem;
 
+    /* Efeitos */
     --box-shadow: 0 2rem 3rem var(--color-light);
 }
 
+/* ===================================================================
+   VARIÁVEIS CSS - TEMA ESCURO
+   Sobrescreve as cores quando o modo escuro está ativo
+   =================================================================== */
 .dark-mode-variables{
     --color-background: #181a1e;
     --color-white: #202528;
@@ -31,6 +46,10 @@
     --box-shadow: 0 2rem 3rem var(--color-light);
 }
 
+/* ===================================================================
+   RESET GLOBAL
+   Remove estilos padrão do navegador
+   =================================================================== */
 *{
     margin: 0;
     padding: 0;
@@ -41,8 +60,11 @@
     box-sizing: border-box;
 }
 
+/* ===================================================================
+   CONFIGURAÇÕES BASE
+   =================================================================== */
 html{
-    font-size: 14px;
+    font-size: 14px; /* Define o tamanho base para cálculos com rem */
 }
 
 body{
@@ -50,12 +72,15 @@ body{
     height: 100vh;
     font-family: 'Poppins', sans-serif;
     font-size: 0.88rem;
-    user-select: none;
-    overflow-x: hidden;
+    user-select: none; /* Impede seleção de texto no dashboard */
+    overflow-x: hidden; /* Remove scroll horizontal */
     color: var(--color-dark);
     background-color: var(--color-background);
 }
 
+/* ===================================================================
+   ELEMENTOS BASE
+   =================================================================== */
 a{
     color: var(--color-dark);
 }
@@ -66,6 +91,7 @@ img{
     object-fit: cover;
 }
 
+/* Hierarquia de títulos */
 h1{
     font-weight: 800;
     font-size: 1.8rem;
@@ -93,6 +119,10 @@ b{
     color: var(--color-dark);
 }
 
+/* ===================================================================
+   CLASSES UTILITÁRIAS
+   Classes reutilizáveis para cores e estados
+   =================================================================== */
 .text-muted{
     color: var(--color-info-dark);
 }
@@ -113,6 +143,10 @@ b{
     color: var(--color-warning);
 }
 
+/* ===================================================================
+   LAYOUT PRINCIPAL
+   Grid de 3 colunas: sidebar | conteúdo | painel direito
+   =================================================================== */
 .container{
     display: grid;
     width: 96%;
@@ -121,10 +155,15 @@ b{
     grid-template-columns: 12rem auto 23rem;
 }
 
+/* ===================================================================
+   SIDEBAR (ASIDE)
+   Menu lateral esquerdo com navegação
+   =================================================================== */
 aside{
     height: 100vh;
 }
 
+/* Cabeçalho da sidebar com logo */
 aside .toggle{
     display: flex;
     align-items: center;
@@ -142,11 +181,13 @@ aside .toggle .logo img{
     height: 2rem;
 }
 
+/* Botão de fechar (visível apenas no mobile) */
 aside .toggle .close{
     padding-right: 1rem;
     display: none;
 }
 
+/* Container do menu de navegação */
 aside .sidebar{
     display: flex;
     flex-direction: column;
@@ -159,10 +200,12 @@ aside .sidebar{
     transition: all 0.3s ease;
 }
 
+/* Remove sombra no hover */
 aside .sidebar:hover{
     box-shadow: none;
 }
 
+/* Links de navegação */
 aside .sidebar a{
     display: flex;
     align-items: center;
@@ -174,17 +217,20 @@ aside .sidebar a{
     transition: all 0.3s ease;
 }
 
+/* Ícones dos links */
 aside .sidebar a span{
     font-size: 1.6rem;
     transition: all 0.3s ease;
 }
 
+/* Posiciona o último link (logout) no final */
 aside .sidebar a:last-child{
     position: absolute;
     bottom: 2rem;
     width: 100%;
 }
 
+/* Estado ativo do link */
 aside .sidebar a.active{
     width: 100%;
     color: var(--color-primary);
@@ -192,6 +238,7 @@ aside .sidebar a.active{
     margin-left: 0;
 }
 
+/* Indicador visual do link ativo (barra lateral) */
 aside .sidebar a.active::before{
     content: '';
     width: 6px;
@@ -199,11 +246,13 @@ aside .sidebar a.active::before{
     background-color: var(--color-primary);
 }
 
+/* Ajusta espaçamento do ícone no link ativo */
 aside .sidebar a.active span{
     color: var(--color-primary);
     margin-left: calc(1rem - 3px);
 }
 
+/* Efeito hover nos links */
 aside .sidebar a:hover{
     color: var(--color-primary);
 }
@@ -212,6 +261,7 @@ aside .sidebar a:hover span{
     margin-left: 0.6rem;
 }
 
+/* Badge de contagem de mensagens */
 aside .sidebar .message-count{
     background-color: var(--color-danger);
     padding: 2px 6px;
@@ -220,16 +270,25 @@ aside .sidebar .message-count{
     border-radius: var(--border-radius-1);
 }
 
+/* ===================================================================
+   CONTEÚDO PRINCIPAL (MAIN)
+   Área central do dashboard
+   =================================================================== */
 main{
     margin-top: 1.4rem;
 }
 
+/* ===================================================================
+   SEÇÃO DE ANÁLISES
+   Cards com métricas e gráficos circulares
+   =================================================================== */
 main .analyse{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.6rem;
 }
 
+/* Cards individuais de análise */
 main .analyse > div{
     background-color: var(--color-white);
     padding: var(--card-padding);
@@ -244,6 +303,7 @@ main .analyse > div:hover{
     box-shadow: none;
 }
 
+/* Cabeçalho do card com status */
 main .analyse > div .status{
     display: flex;
     align-items: center;
@@ -255,6 +315,7 @@ main .analyse h3{
     font-size: 1rem;
 }
 
+/* Container do gráfico circular */
 main .analyse .progresss{
     position: relative;
     width: 92px;
@@ -262,11 +323,13 @@ main .analyse .progresss{
     border-radius: 50%;
 }
 
+/* SVG do gráfico circular */
 main .analyse svg{
     width: 7rem;
     height: 7rem;
 }
 
+/* Configuração base dos círculos SVG */
 main .analyse svg circle{
     fill: none;
     stroke-width: 10;
@@ -274,24 +337,28 @@ main .analyse svg circle{
     transform: translate(5px, 5px);
 }
 
+/* Círculo de vendas (verde) */
 main .analyse .sales svg circle{
     stroke: var(--color-success);
     stroke-dashoffset: -30;
     stroke-dasharray: 200;
 }
 
+/* Círculo de visitas (vermelho) */
 main .analyse .visits svg circle{
     stroke: var(--color-danger);
     stroke-dashoffset: -30;
     stroke-dasharray: 200;
 }
 
+/* Círculo de buscas (azul) */
 main .analyse .searches svg circle{
     stroke: var(--color-primary);
     stroke-dashoffset: -30;
     stroke-dasharray: 200;
 }
 
+/* Percentual no centro do gráfico */
 main .analyse .progresss .percentage{
     position: absolute;
     top: -3px;
@@ -303,6 +370,10 @@ main .analyse .progresss .percentage{
     width: 100%;
 }
 
+/* ===================================================================
+   SEÇÃO DE NOVOS USUÁRIOS
+   Lista horizontal de avatares
+   =================================================================== */
 main .new-users{
     margin-top: 1.3rem;
 }
@@ -325,6 +396,7 @@ main .new-users .user-list:hover{
     box-shadow: none;
 }
 
+/* Item individual de usuário */
 main .new-users .user-list .user{
     display: flex;
     flex-direction: column;
@@ -332,6 +404,7 @@ main .new-users .user-list .user{
     justify-content: center;
 }
 
+/* Avatar do usuário */
 main .new-users .user-list .user img{
     width: 5rem;
     height: 5rem;
@@ -339,6 +412,10 @@ main .new-users .user-list .user img{
     border-radius: 50%;
 }
 
+/* ===================================================================
+   SEÇÃO DE PEDIDOS RECENTES
+   Tabela com listagem de pedidos
+   =================================================================== */
 main .recent-orders{
     margin-top: 1.3rem;
 }
@@ -347,6 +424,7 @@ main .recent-orders h2{
     margin-bottom: 0.8rem;
 }
 
+/* Tabela de pedidos */
 main .recent-orders table{
     background-color: var(--color-white);
     width: 100%;
@@ -361,16 +439,19 @@ main .recent-orders table:hover{
     box-shadow: none;
 }
 
+/* Células da tabela */
 main table tbody td{
     height: 2.8rem;
     border-bottom: 1px solid var(--color-light);
     color: var(--color-dark-variant);
 }
 
+/* Remove borda da última linha */
 main table tbody tr:last-child td{
     border: none;
 }
 
+/* Link "Ver todos" */
 main .recent-orders a{
     text-align: center;
     display: block;
@@ -378,10 +459,15 @@ main .recent-orders a{
     color: var(--color-primary);
 }
 
+/* ===================================================================
+   PAINEL DIREITO
+   Perfil do usuário e notificações
+   =================================================================== */
 .right-section{
     margin-top: 1.4rem;
 }
 
+/* Barra de navegação superior */
 .right-section .nav{
     display: flex;
     justify-content: end;
@@ -389,9 +475,10 @@ main .recent-orders a{
 }
 
 .right-section .nav button{
-    display: none;
+    display: none; /* Visível apenas no mobile */
 }
 
+/* Toggle de modo escuro */
 .right-section .dark-mode{
     background-color: var(--color-light);
     display: flex;
@@ -412,12 +499,14 @@ main .recent-orders a{
     justify-content: center;
 }
 
+/* Estado ativo do toggle */
 .right-section .dark-mode span.active{
     background-color: var(--color-primary);
     color: white;
     border-radius: var(--border-radius-1);
 }
 
+/* Perfil do usuário na navbar */
 .right-section .nav .profile{
     display: flex;
     gap: 2rem;
@@ -431,6 +520,7 @@ main .recent-orders a{
     overflow: hidden;
 }
 
+/* Card de perfil do usuário */
 .right-section .user-profile{
     display: flex;
     justify-content: center;
@@ -448,6 +538,7 @@ main .recent-orders a{
     box-shadow: none;
 }
 
+/* Avatar grande do perfil */
 .right-section .user-profile img{
     width: 11rem;
     height: auto;
@@ -459,10 +550,14 @@ main .recent-orders a{
     margin-bottom: 0.2rem;
 }
 
+/* ===================================================================
+   SEÇÃO DE LEMBRETES/NOTIFICAÇÕES
+   =================================================================== */
 .right-section .reminders{
     margin-top: 2rem;
 }
 
+/* Cabeçalho da seção */
 .right-section .reminders .header{
     display: flex;
     align-items: center;
@@ -477,6 +572,7 @@ main .recent-orders a{
     border-radius: 50%;
 }
 
+/* Card de notificação */
 .right-section .reminders .notification{
     background-color: var(--color-white);
     display: flex;
@@ -494,6 +590,7 @@ main .recent-orders a{
     box-shadow: none;
 }
 
+/* Conteúdo da notificação */
 .right-section .reminders .notification .content{
     display: flex;
     justify-content: space-between;
@@ -502,6 +599,7 @@ main .recent-orders a{
     width: 100%;
 }
 
+/* Ícone da notificação (ativo) */
 .right-section .reminders .notification .icon{
     padding: 0.6rem;
     color: var(--color-white);
@@ -510,10 +608,12 @@ main .recent-orders a{
     display: flex;
 }
 
+/* Ícone da notificação (inativo) */
 .right-section .reminders .notification.deactive .icon{
     background-color: var(--color-danger);
 }
 
+/* Botão de adicionar lembrete */
 .right-section .reminders .add-reminder{
     background-color: var(--color-white);
     border: 2px dashed var(--color-primary);
@@ -535,12 +635,21 @@ main .recent-orders a{
     gap: 0.6rem;
 }
 
+/* ===================================================================
+   MEDIA QUERIES - RESPONSIVIDADE
+   =================================================================== */
+
+/* ===================================================================
+   TABLET (max-width: 1200px)
+   Reduz sidebar e ajusta layout
+   =================================================================== */
 @media screen and (max-width: 1200px) {
     .container{
         width: 95%;
-        grid-template-columns: 7rem auto 23rem;
+        grid-template-columns: 7rem auto 23rem; /* Sidebar mais estreita */
     }
 
+    /* Esconde textos da sidebar */
     aside .logo h2{
         display: none;
     }
@@ -553,20 +662,24 @@ main .recent-orders a{
         width: 5.6rem;
     }
 
+    /* Reposiciona último item da sidebar */
     aside .sidebar a:last-child{
         position: relative;
         margin-top: 1.8rem;
     }
 
+    /* Cards de análise em coluna única */
     main .analyse{
         grid-template-columns: 1fr;
         gap: 0;
     }
 
+    /* Ajusta largura dos cards de usuários */
     main .new-users .user-list .user{
         flex-basis: 40%;
     }
 
+    /* Centraliza tabela de pedidos */
     main .recent-orders {
         width: 94%;
         position: absolute;
@@ -579,6 +692,7 @@ main .recent-orders a{
         width: 83vw;
     }
 
+    /* Esconde primeira e última coluna da tabela */
     main table thead tr th:last-child,
     main table thead tr th:first-child{
         display: none;
@@ -588,16 +702,21 @@ main .recent-orders a{
     main table tbody tr td:first-child{
         display: none;
     }
-
 }
 
+/* ===================================================================
+   MOBILE (max-width: 768px)
+   Layout em coluna única, sidebar como menu hamburger
+   =================================================================== */
 @media screen and (max-width: 768px) {
+    /* Layout de coluna única */
     .container{
         width: 100%;
         grid-template-columns: 1fr;
         padding: 0 var(--padding-1);
     }
 
+    /* Sidebar como menu lateral deslizante */
     aside{
         position: fixed;
         background-color: var(--color-white);
@@ -605,17 +724,19 @@ main .recent-orders a{
         z-index: 3;
         box-shadow: 1rem 3rem 4rem var(--color-light);
         height: 100vh;
-        left: -100%;
+        left: -100%; /* Escondida por padrão */
         display: none;
         animation: showMenu 0.4s ease forwards;
     }
 
+    /* Animação de entrada do menu */
     @keyframes showMenu {
        to{
         left: 0;
        } 
     }
 
+    /* Mostra elementos escondidos na sidebar mobile */
     aside .logo{
         margin-left: 1rem;
     }
@@ -638,11 +759,13 @@ main .recent-orders a{
         bottom: 5rem;
     }
 
+    /* Mostra botão de fechar */
     aside .toggle .close{
         display: inline-block;
         cursor: pointer;
     }
 
+    /* Ajusta espaçamento do conteúdo principal */
     main{
         margin-top: 8rem;
         padding: 0 1rem;
@@ -652,6 +775,7 @@ main .recent-orders a{
         flex-basis: 35%;
     }
 
+    /* Remove posicionamento absoluto da tabela */
     main .recent-orders{
         position: relative;
         margin: 3rem 0 0 0;
@@ -663,11 +787,13 @@ main .recent-orders a{
         margin: 0;
     }
 
+    /* Ajusta largura do painel direito */
     .right-section{
         width: 94%;
         margin: 0 auto 4rem;
     }
 
+    /* Navbar fixa no topo */
     .right-section .nav{
         position: fixed;
         top: 0;
@@ -682,16 +808,19 @@ main .recent-orders a{
         margin: 0;
     }
 
+    /* Reposiciona toggle de modo escuro */
     .right-section .nav .dark-mode{
         width: 4.4rem;
         position: absolute;
         left: 66%;
     }
 
+    /* Esconde informações do perfil */
     .right-section .profile .info{
         display: none;
     }
 
+    /* Mostra botão hamburger */
     .right-section .nav button{
         display: inline-block;
         background-color: transparent;
@@ -704,5 +833,4 @@ main .recent-orders a{
     .right-section .nav button span{
         font-size: 2rem;
     }
-
 }
