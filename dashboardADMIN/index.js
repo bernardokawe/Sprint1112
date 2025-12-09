@@ -25,7 +25,7 @@ Orders.forEach(order => {
         <td>${order.productName}</td>
         <td>${order.productNumber}</td>
         <td>${order.paymentStatus}</td>
-        <td class="${order.status === 'Urgência' ? 'danger' : order.status === 'Em andamento' ? 'Resolvida' : 'primary'}">${order.status}</td>
+        <td class="${order.status === 'Urgência' ? 'danger' : order.status === 'Em andamento' ? 'warning' : 'primary'}">${order.status}</td>
         <td class="primary">Detalhes</td>
     `;
     tr.innerHTML = trContent;
